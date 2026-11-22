@@ -55,6 +55,7 @@ import { contact, mainNav, site, social } from '@/content/site'
     </div>
     <div class="wrap legal">
       <p>© {{ site.name }}</p>
+      <zloof-credit client="body-alignment-clinic"></zloof-credit>
     </div>
   </footer>
 </template>

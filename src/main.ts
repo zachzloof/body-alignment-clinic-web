@@ -28,5 +28,8 @@ export const createApp = ViteSSG(
   ({ app, router, isClient }) => {
     app.directive('reveal', vReveal)
     if (isClient) installViewTransitions(router)
+    // The footer credit badge is a Web Component. It extends HTMLElement, which
+    // doesn't exist while vite-ssg prerenders in Node, so load it in the browser only.
+    if (isClient) void import('./components/zloof-credit.js')
   },
 )

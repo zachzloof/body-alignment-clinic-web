@@ -6,7 +6,12 @@ import { defineConfig } from 'vite'
 const OLD_ADDRESSES = ['/home', '/book-with-mason', '/body-alignment-clinic-booking-page']
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [
+    vue({
+      // <zloof-credit> is a Web Component (src/components/zloof-credit.js), not a Vue one
+      template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('zloof-') } },
+    }),
+  ],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
