@@ -136,6 +136,13 @@ a:not(.btn):hover {
   padding-block: 1.2rem calc(1.4rem + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--panel-line);
 }
+/* below 1280px the nav's Menu button floats at the bottom of the screen;
+   leave room so it never covers the last line */
+@media (max-width: 1279px) {
+  .legal {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  }
+}
 .legal p {
   font-size: 0.82rem;
   color: var(--on-panel-muted);
@@ -148,13 +155,21 @@ a:not(.btn):hover {
     grid-column: 1 / -1;
   }
 }
-@media (max-width: 480px) {
+/* phones: the two link lists sit side by side; the rest runs full width
+   (the email address needs it) */
+@media (max-width: 600px) {
   .cols {
-    grid-template-columns: 1fr;
-    gap: 1.6rem;
+    gap: 1.8rem 1rem;
+    padding-block: 2.5rem 1.6rem;
+  }
+  .cols > :not(nav):not(:last-child) {
+    grid-column: 1 / -1;
   }
   a:not(.btn) {
-    padding-block: 0.6rem;
+    padding-block: 0.45rem;
+  }
+  .brand .btn {
+    width: 100%;
   }
 }
 </style>

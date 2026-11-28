@@ -40,10 +40,16 @@
   --display: 'Sora Variable', 'Sora', system-ui, sans-serif;
   --body: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
 
-  --maxw: 1240px;
-  --gl: max(16px, env(safe-area-inset-left, 0px));
-  --gr: max(16px, env(safe-area-inset-right, 0px));
-  --nav-h: 80px;
+  /* Page width and side gutters. In rem, so on big monitors they grow with
+     the root font size (see html below); the gutters widen from phone to
+     laptop. --maxw includes the gutters. */
+  --maxw: 82rem;
+  --gutter: clamp(20px, 4vw, 48px);
+  --gl: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --gr: max(var(--gutter), env(safe-area-inset-right, 0px));
+  --nav-h: 5rem;
+  /* vertical rhythm between sections: tight on phones, roomy on monitors */
+  --block: clamp(3.25rem, 2rem + 4vw, 6.5rem);
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-press: cubic-bezier(0.3, 0, 0.3, 1);
@@ -67,6 +73,10 @@
 @media (max-width: 1279px) {
   :root { --nav-h: 66px; }
 }
+/* phones on their side: every pixel of height counts */
+@media (max-width: 1279px) and (max-height: 500px) {
+  :root { --nav-h: 56px; }
+}
 
 *,
 *::before,
@@ -75,13 +85,17 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--nav-h) + 16px);
+  /* Big monitors: everything sized in rem scales up together, from the
+     browser's own size (usually 16px) at 1600px wide to 1.25 times it at
+     2560px and beyond. The 100% floor keeps a visitor's font-size setting. */
+  font-size: clamp(100%, 0.5833rem + 0.4167vw, 125%);
 }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--body);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
@@ -243,14 +257,11 @@ mark {
 .on-ink { --focus: var(--on-panel); }
 
 /* ---------- sections ---------- */
-.block { padding-block: 4.5rem; }
+.block { padding-block: var(--block); }
 .block + .block { border-top: 1px solid var(--line); }
 .block.band { background: var(--brand-soft); border-top: 0; }
 .block.band + .block { border-top: 0; }
-.block.tight { padding-block: 3rem; }
-@media (max-width: 700px) {
-  .block { padding-block: 3.25rem; }
-}
+.block.tight { padding-block: calc(var(--block) * 0.66); }
 
 .head {
   display: flex;
@@ -266,11 +277,15 @@ mark {
 .split {
   display: grid;
   grid-template-columns: 5fr 7fr;
-  gap: 3rem;
+  gap: clamp(2rem, 4vw, 4.5rem);
   align-items: start;
 }
 .split h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); margin-top: 0.6rem; }
-@media (max-width: 860px) {
+/* tablets keep two columns, a little more even */
+@media (max-width: 1023px) {
+  .split { grid-template-columns: 1fr 1.25fr; }
+}
+@media (max-width: 760px) {
   .split { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 
@@ -288,14 +303,6 @@ mark {
   white-space: nowrap;
 }
 .pill.quiet { background: var(--bg2); color: var(--ink2); border: 1px solid var(--line); }
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(0, 0, 0, 0.7);
-  flex: none;
-}
 
 .gallery {
   display: grid;

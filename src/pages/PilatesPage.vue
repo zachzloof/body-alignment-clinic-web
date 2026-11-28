@@ -10,7 +10,7 @@ import { imageUrl } from '@/lib/images'
 </script>
 
 <template>
-  <PageHero v-bind="pilates.hero">
+  <PageHero v-bind="pilates.hero" focus="50% 22%">
     <RouterLink class="btn ink" :to="{ hash: '#book' }">Book now</RouterLink>
     <a class="btn" :href="`mailto:${pilates.offerEmail}`">Email Hollie</a>
   </PageHero>

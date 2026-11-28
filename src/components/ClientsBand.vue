@@ -17,7 +17,7 @@ import { clients } from '@/content/shared'
           :name="p.image"
           :alt="p.alt"
           position="top"
-          sizes="(max-width: 860px) 25vw, 150px"
+          sizes="(max-width: 700px) 25vw, (max-width: 1600px) 12.5vw, 200px"
         />
       </div>
       <!-- Names are a separate list, not captions: see content/shared.ts -->
@@ -63,9 +63,10 @@ import { clients } from '@/content/shared'
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-@media (max-width: 860px) {
+@media (max-width: 700px) {
   .photos {
     grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
   }
 }
 </style>

@@ -8,7 +8,7 @@ import { team } from '@/content/team'
   <ul v-reveal="'stagger'" class="team">
     <li v-for="m in team" :key="m.id">
       <RouterLink :to="`/our-team#${m.id}`">
-        <BacImage :name="m.photo" :alt="m.photoAlt" position="top" sizes="(max-width: 860px) 50vw, 300px" />
+        <BacImage :name="m.photo" :alt="m.photoAlt" position="top" sizes="(max-width: 600px) 50vw, (max-width: 1600px) 25vw, 400px" />
         <span class="who">
           <b>{{ m.name }}</b>
           <span>{{ m.role }}</span>
@@ -53,9 +53,11 @@ b {
   color: var(--ink2);
   display: block;
 }
-@media (max-width: 860px) {
+/* tablets keep all four in a row; phones go 2 x 2 */
+@media (max-width: 600px) {
   .team {
     grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem 0.7rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

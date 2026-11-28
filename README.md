@@ -28,13 +28,21 @@ Route changes run through [src/lib/viewTransition.ts](src/lib/viewTransition.ts)
 
 ### Light and dark
 
-The switch in the nav (inside the menu on phones) flips between a light and a dark theme. The choice is saved in the browser; until a visitor chooses, the site follows their device setting.
+The switch in the dark strip above the nav (inside the menu on phones) flips between a light and a dark theme. The site opens in dark mode. A visitor who switches to light has that choice saved in the browser; the device's own light/dark setting is not used.
 
 - The theme is the `data-theme` attribute on `<html>`, set before first paint by the inline script in [index.html](index.html) and changed by [src/composables/useTheme.ts](src/composables/useTheme.ts).
 - [src/styles/base.css](src/styles/base.css) swaps the neutral tokens (`--bg`, `--ink`, `--line` and so on). The brand colour, and everything sitting on it, is the same in both themes.
 - Each brand in [src/brands.ts](src/brands.ts) has a dark pair (`deepDark`, `softDark`) for small text and section bands. `npm run check:contrast` covers both themes.
 
 To ship a single theme once the client has chosen, remove `<ThemeToggle>` from [src/components/SiteNav.vue](src/components/SiteNav.vue) and replace the inline script with a fixed `data-theme` on `<html>`.
+
+### Screen sizes
+
+- **Phones (up to 700px):** the top band ([src/components/PageHero.vue](src/components/PageHero.vue)) is exactly one screen tall: words and buttons on top, the photo filling the rest edge to edge, under the floating Menu button. Each page can aim the crop with the hero's `focus` prop.
+- **Tablets (701 to 1279px):** words and photo side by side; the links live in the Menu sheet. From 768px the Menu button sits in the bottom-right corner rather than the middle. Phones on their side (under 500px tall) get a slimmer bar, no dark strip and type sized by height.
+- **Laptops:** the hero headline is sized by the window's height as well as its width, so the buttons are always on the first screen.
+- **Big monitors:** from 1600px wide the root font size grows, up to 1.25 times at 2560px, and everything in `rem` grows with it, including the page width (`--maxw`) and the nav. Layout sizes therefore live in `rem`, not `px`.
+- The nav switches to the Menu button below 1280px. That breakpoint is in [src/styles/base.css](src/styles/base.css), [src/components/SiteNav.vue](src/components/SiteNav.vue) and [src/components/SiteFooter.vue](src/components/SiteFooter.vue); move all three together.
 
 ## Where things live
 

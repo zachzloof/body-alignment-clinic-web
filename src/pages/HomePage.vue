@@ -22,7 +22,7 @@ const verbs: { brand: BrandKey; word: string }[] = [
 </script>
 
 <template>
-  <PageHero v-bind="home.hero" :image-alt="home.hero.imageAlt">
+  <PageHero v-bind="home.hero" :image-alt="home.hero.imageAlt" focus="60% 30%">
     <RouterLink class="btn ink" to="/book-appointment">Book an appointment</RouterLink>
     <RouterLink class="btn" to="/our-team">Meet the team</RouterLink>
   </PageHero>

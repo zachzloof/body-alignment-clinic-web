@@ -12,7 +12,7 @@ const dayMailto = `${contact.emailHref}?subject=${encodeURIComponent(academy.day
 </script>
 
 <template>
-  <PageHero v-bind="academy.hero" :image-alt="academy.hero.imageAlt">
+  <PageHero v-bind="academy.hero" :image-alt="academy.hero.imageAlt" focus="50% 20%">
     <RouterLink class="btn ink" to="/body-alignment-academy-booking-page">Book a course</RouterLink>
     <RouterLink class="btn" :to="{ hash: '#courses' }">See available courses</RouterLink>
   </PageHero>
@@ -71,7 +71,7 @@ const dayMailto = `${contact.emailHref}?subject=${encodeURIComponent(academy.day
         :name="p.image"
         :alt="p.alt"
         :position="i === 2 ? 'top' : undefined"
-        :sizes="i === 0 ? '(max-width: 760px) calc(100vw - 32px), 610px' : '(max-width: 760px) 50vw, 300px'"
+        :sizes="i === 0 ? '(max-width: 760px) 100vw, (max-width: 1600px) 50vw, 820px' : '(max-width: 760px) 50vw, (max-width: 1600px) 25vw, 410px'"
       />
     </div>
   </section>

@@ -68,15 +68,13 @@ export const store = {
 export interface NavItem {
   label: string
   to: string
-  /** shows this sub-brand's colour dot beside the label */
-  brand?: 'clinic' | 'pilates' | 'hyper8' | 'academy'
 }
 
 export const mainNav: NavItem[] = [
   { label: 'Our Team', to: '/our-team' },
-  { label: 'Body Alignment Clinic', to: '/body-alignment-clinic', brand: 'clinic' },
-  { label: 'The Pilates Clinic', to: '/the-pilates-clinic', brand: 'pilates' },
-  { label: 'Hyper 8', to: '/hyper-8', brand: 'hyper8' },
-  { label: 'Body Alignment Academy', to: '/body-alignment-academy', brand: 'academy' },
+  { label: 'Body Alignment Clinic', to: '/body-alignment-clinic' },
+  { label: 'The Pilates Clinic', to: '/the-pilates-clinic' },
+  { label: 'Hyper 8', to: '/hyper-8' },
+  { label: 'Body Alignment Academy', to: '/body-alignment-academy' },
   { label: 'FAQ & Contact', to: '/faq-contact' },
 ]

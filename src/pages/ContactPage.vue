@@ -85,7 +85,7 @@ const topic = computed(() => (isEnquiryTopic(route.query.topic) ? route.query.to
         class="room"
         name="book-banner"
         alt="Inside Body Alignment Clinic: treatment couches, a skeleton model and gym equipment"
-        sizes="(max-width: 1272px) calc(100vw - 32px), 1240px"
+        sizes="(max-width: 1600px) 100vw, 1600px"
       />
     </div>
   </section>

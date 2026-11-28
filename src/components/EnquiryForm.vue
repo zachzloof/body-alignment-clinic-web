@@ -203,7 +203,10 @@ function editAgain() {
 <style scoped>
 .form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* two columns when the form has room for two fields of 14rem, else one.
+     Decided by the form's own width, so it works in a narrow side column on
+     a tablet as well as on a phone. Never more than two. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(14rem, 40%)), 1fr));
   gap: 1.1rem 0.9rem;
 }
 .wide,
@@ -266,9 +269,6 @@ function editAgain() {
   cursor: pointer;
 }
 @media (max-width: 560px) {
-  .form {
-    grid-template-columns: 1fr;
-  }
   .submit .btn {
     width: 100%;
   }

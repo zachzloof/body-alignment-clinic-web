@@ -23,7 +23,7 @@ import { clinic } from '@/content/pages'
         class="photo"
         name="clinic-3761"
         alt="Sam treating a client’s shoulder on the treatment couch"
-        sizes="(max-width: 860px) calc(100vw - 32px), 480px"
+        sizes="(max-width: 700px) 100vw, (max-width: 1600px) 40vw, 640px"
       />
       <div>
         <p class="eyebrow">About</p>
@@ -99,7 +99,13 @@ h3 {
   background: var(--bg);
   border-top: 1px solid var(--line);
 }
-@media (max-width: 860px) {
+@media (max-width: 1023px) {
+  .about {
+    grid-template-columns: 4fr 6fr;
+    gap: 2rem;
+  }
+}
+@media (max-width: 700px) {
   .about {
     grid-template-columns: 1fr;
     gap: 1.5rem;

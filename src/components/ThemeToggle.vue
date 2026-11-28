@@ -3,8 +3,9 @@ import { useTheme } from '@/composables/useTheme'
 
 /**
  * The light/dark switch. It takes its colour from the text around it, so it
- * works on the brand colour (nav) and on the page (mobile menu). Set
- * `--tt-on` to the colour the active icon should be on top of the thumb.
+ * works on the dark strip above the nav and on the page (mobile menu). Set
+ * `--tt-on` to the colour the active icon should be on top of the thumb, and
+ * `--tt-w` / `--tt-h` to draw it smaller than the default 64 × 34px.
  */
 const { theme, toggle } = useTheme()
 </script>
@@ -50,10 +51,13 @@ const { theme, toggle } = useTheme()
   border-radius: 999px;
 }
 .theme-toggle .track {
+  --h: var(--tt-h, 34px);
+  --w: var(--tt-w, 64px);
+  --icon: calc(var(--h) * 0.42);
   position: relative;
   display: block;
-  width: 64px;
-  height: 34px;
+  width: var(--w);
+  height: var(--h);
   border: 2px solid currentColor;
   border-radius: 999px;
   transition: background-color 0.18s var(--ease-out);
@@ -65,28 +69,29 @@ const { theme, toggle } = useTheme()
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 24px;
-  height: 24px;
+  width: calc(var(--h) - 10px);
+  height: calc(var(--h) - 10px);
   border-radius: 50%;
   background: currentColor;
   transition: transform 0.28s var(--ease-out);
 }
 .theme-toggle svg {
   position: absolute;
-  top: 8px;
-  width: 14px;
-  height: 14px;
+  /* centred on the thumb's two resting places */
+  top: calc((var(--h) - 4px - var(--icon)) / 2);
+  width: var(--icon);
+  height: var(--icon);
   transition: color 0.2s;
 }
 .theme-toggle .sun {
-  left: 8px;
+  left: calc(3px + (var(--h) - 10px - var(--icon)) / 2);
   color: var(--tt-on, #fff);
 }
 .theme-toggle .moon {
-  right: 8px;
+  right: calc(3px + (var(--h) - 10px - var(--icon)) / 2);
 }
 :root[data-theme='dark'] .theme-toggle .thumb {
-  transform: translateX(30px);
+  transform: translateX(calc(var(--w) - var(--h)));
 }
 :root[data-theme='dark'] .theme-toggle .sun {
   color: inherit;

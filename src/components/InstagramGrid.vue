@@ -17,7 +17,7 @@ import { social } from '@/content/site'
       <ul v-reveal="'stagger'" class="ig">
         <li v-for="p in instagram" :key="p.image">
           <a :href="social.instagram" target="_blank" rel="noopener">
-            <BacImage :name="p.image" :alt="p.alt" sizes="(max-width: 860px) 33vw, 135px" />
+            <BacImage :name="p.image" :alt="p.alt" sizes="(max-width: 700px) 33vw, (max-width: 1600px) 11vw, 180px" />
           </a>
         </li>
       </ul>
@@ -52,7 +52,8 @@ a :deep(img) {
 a:hover :deep(img) {
   transform: scale(1.06);
 }
-@media (max-width: 860px) {
+/* one strip of nine down to tablet size; a 3 x 3 grid on phones, like the app */
+@media (max-width: 700px) {
   .ig {
     grid-template-columns: repeat(3, 1fr);
   }

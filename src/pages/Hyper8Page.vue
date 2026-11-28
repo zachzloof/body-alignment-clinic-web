@@ -67,7 +67,7 @@ const twelveWeek = hyper8.plans.find((p) => p.featured)!
         :key="g.image"
         :name="g.image"
         :alt="g.alt"
-        :sizes="i === 0 ? '(max-width: 760px) calc(100vw - 32px), 610px' : '(max-width: 760px) 50vw, 300px'"
+        :sizes="i === 0 ? '(max-width: 760px) 100vw, (max-width: 1600px) 50vw, 820px' : '(max-width: 760px) 50vw, (max-width: 1600px) 25vw, 410px'"
       />
     </div>
   </section>

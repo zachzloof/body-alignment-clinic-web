@@ -14,7 +14,7 @@ import { services } from '@/content/shared'
       :to="brands[s.brand].path"
       :style="{ '--c': brands[s.brand].colour }"
     >
-      <BacImage :name="s.banner" alt="" sizes="(max-width: 540px) calc(100vw - 32px), (max-width: 960px) 50vw, 300px" />
+      <BacImage :name="s.banner" alt="" sizes="(max-width: 960px) 50vw, 360px" />
       <span class="txt">
         <span class="tag">{{ s.tag }}</span>
         <span class="name">{{ brands[s.brand].name }}</span>
@@ -91,9 +91,41 @@ import { services } from '@/content/shared'
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (max-width: 540px) {
+/* phones: all four on one screen as a 2 x 2 of compact tiles. The banner
+   already carries each name, so the name is kept for screen readers only and
+   the blurb waits for the brand's own page. */
+@media (max-width: 600px) {
   .tiles {
-    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .tile {
+    border-radius: 16px;
+  }
+  .txt {
+    padding: 0.8rem 0.85rem 0.9rem;
+    gap: 0.3rem;
+    grid-template-rows: 1fr auto;
+  }
+  .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .blurb {
+    display: none;
+  }
+  .tag {
+    font-family: var(--display);
+    font-size: 0.86rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .go {
+    margin-top: 0.2rem;
+    font-size: 0.78rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

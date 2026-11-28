@@ -7,10 +7,11 @@ export type Theme = 'light' | 'dark'
  * Light and dark theme.
  *
  * The theme lives in one place: `data-theme` on <html>. The inline script in
- * index.html sets it before first paint (the visitor's saved choice, else
- * their device setting), and the stylesheet reads it, so prerendered pages
- * never flash the wrong theme. This composable mirrors that attribute for
- * components and changes it when the switch is used.
+ * index.html sets it before first paint (dark, unless the visitor has chosen
+ * light with the switch), and the stylesheet reads it, so prerendered pages
+ * never flash the wrong theme. The device's light/dark setting is not used.
+ * This composable mirrors that attribute for components and changes it when
+ * the switch is used.
  *
  * To ship one fixed theme instead, remove the switch from SiteNav.vue and
  * hard-code the attribute in index.html.
@@ -19,17 +20,7 @@ export type Theme = 'light' | 'dark'
 /** Must match the key in the inline script in index.html. */
 const STORAGE_KEY = 'bac-theme'
 
-const theme = ref<Theme>('light')
-let started = false
-
-function saved(): Theme | null {
-  try {
-    const value = localStorage.getItem(STORAGE_KEY)
-    return value === 'light' || value === 'dark' ? value : null
-  } catch {
-    return null
-  }
-}
+const theme = ref<Theme>('dark')
 
 function apply(next: Theme): void {
   document.documentElement.dataset.theme = next
@@ -37,13 +28,7 @@ function apply(next: Theme): void {
 }
 
 function start(): void {
-  theme.value = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
-  if (started) return
-  started = true
-  // Follow the device setting until the visitor has chosen for themselves.
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (e) => {
-    if (!saved()) apply(e.matches ? 'dark' : 'light')
-  })
+  theme.value = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
 }
 
 /**
