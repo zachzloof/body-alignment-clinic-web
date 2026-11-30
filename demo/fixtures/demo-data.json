@@ -1,0 +1,13 @@
+{
+  "intro": {
+    "title": "One website for a clinic and its three sister brands.",
+    "pitch": "Body Alignment Clinic, Rainham, Essex. Built with Vue 3, TypeScript and Vite."
+  },
+  "enquiry": {
+    "name": "Hannah Whitfield",
+    "phone": "07700 900142",
+    "email": "hannah.whitfield@example.com",
+    "appointment": "Home Visit - £250",
+    "reason": "My lower back went on Sunday lifting a suitcase. Sitting and driving are painful, so a home visit this week would be ideal."
+  }
+}

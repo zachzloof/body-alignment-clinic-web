@@ -1,0 +1,263 @@
+<!doctype html>
+<!--
+  The intro at the start of each walkthrough, in the site's dark theme.
+
+  It opens on the four brand logos and a short headline. Then each logo
+  is pressed and floods the screen with its colour, the way the site changes
+  brand. The last flood is clinic blue, which runs straight into the site's
+  blue hero.
+
+  The recorder fills the {{PLACEHOLDERS}} (fonts and logos as data URIs, so
+  nothing loads from the network), then renders it frame by frame: every
+  animation is a paused Web Animation that `window.__intro.seek(t)` moves to
+  an exact time. Open this file in a browser to see a live preview, with the
+  site's fonts and logos missing.
+
+  Colours, fonts and the flood curve are the site's own (src/brands.ts,
+  src/styles/base.css).
+-->
+<html lang="en-GB" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      @font-face {
+        font-family: 'Sora';
+        font-weight: 100 800;
+        src: url('data:font/woff2;base64,{{SORA}}') format('woff2');
+      }
+      @font-face {
+        font-family: 'Manrope';
+        font-weight: 200 800;
+        src: url('data:font/woff2;base64,{{MANROPE}}') format('woff2');
+      }
+      :root {
+        /* the site's dark theme */
+        --bg: #0f1114;
+        --ink: #f1f3f5;
+        --ink2: #a1abb5;
+        /* the four brands */
+        --clinic: #01b1e5;
+        --pilates: #4acdb7;
+        --hyper8: #f22a30;
+        --academy: #ffe600;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Manrope', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        display: grid;
+        align-content: center;
+        /* the site's content column at 1920 wide: 1208px, starting at 356px */
+        padding-inline: max(24px, calc((100vw - 1208px) / 2));
+      }
+
+      /* ---- the lockup ---- */
+      .logos {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        --h: 90px;
+      }
+      .logo {
+        display: block;
+        height: var(--h);
+        width: auto;
+        will-change: transform;
+      }
+      h1 {
+        font-family: 'Sora', system-ui, sans-serif;
+        font-weight: 800;
+        font-size: 84px;
+        line-height: 1;
+        letter-spacing: -0.045em;
+        margin-top: 76px;
+        max-width: 15em;
+        text-wrap: balance;
+      }
+      p {
+        margin-top: 30px;
+        font-size: 27px;
+        line-height: 1.4;
+        font-weight: 500;
+        color: var(--ink2);
+        max-width: 46ch;
+      }
+
+      /* ---- the floods: one full-screen layer per brand, revealed by a growing circle ---- */
+      .flood {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        clip-path: circle(0 at 50% 50%);
+      }
+      /* the brand's badge, large, in the middle of its own colour. It grows
+         out of the small one that was tapped. */
+      .flood .big {
+        display: block;
+        height: 300px;
+        width: auto;
+        transform-origin: 50% 50%;
+        will-change: transform;
+        /* the site's nav sets its logo on the brand colour the same way: a dark keyline */
+        outline: 5px solid #0d0f12;
+      }
+
+      /* phones: the logos stack, the type steps down */
+      @media (max-aspect-ratio: 3/4) {
+        body {
+          align-content: center;
+          padding-inline: 24px;
+        }
+        .logos {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 18px;
+          --h: 76px;
+        }
+        h1 {
+          font-size: 38px;
+          line-height: 1.04;
+          margin-top: 44px;
+          max-width: 12em;
+        }
+        p {
+          margin-top: 18px;
+          font-size: 17px;
+          max-width: 30ch;
+        }
+        .flood .big {
+          height: auto;
+          width: 300px;
+          outline-width: 3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="logos">
+      <img class="logo" data-brand="clinic" src="{{LOGO_CLINIC}}" alt="Body Alignment Clinic" />
+      <img class="logo" data-brand="pilates" src="{{LOGO_PILATES}}" alt="The Pilates Clinic" />
+      <img class="logo" data-brand="hyper8" src="{{LOGO_HYPER8}}" alt="Hyper 8" />
+      <img class="logo" data-brand="academy" src="{{LOGO_ACADEMY}}" alt="Body Alignment Academy" />
+    </div>
+    <h1>{{TITLE}}</h1>
+    <p>{{PITCH}}</p>
+
+    <!-- stacked in flood order, so each covers the one before -->
+    <div class="flood" data-brand="academy" style="background: var(--academy)">
+      <img class="big" src="{{LOGO_ACADEMY}}" alt="" />
+    </div>
+    <div class="flood" data-brand="hyper8" style="background: var(--hyper8)">
+      <img class="big" src="{{LOGO_HYPER8}}" alt="" />
+    </div>
+    <div class="flood" data-brand="pilates" style="background: var(--pilates)">
+      <img class="big" src="{{LOGO_PILATES}}" alt="" />
+    </div>
+    <div class="flood" data-brand="clinic" style="background: var(--clinic)">
+      <img class="big" src="{{LOGO_CLINIC}}" alt="" />
+    </div>
+
+    <script>
+      // Seconds. The lockup holds still long enough to read. Then each badge
+      // in turn is tapped, floods the screen with its colour and grows to fill
+      // the middle, and holds there long enough to register. The last is
+      // clinic blue, which the video cross-fades into the site's blue hero.
+      const HOLD = 1.8
+      const STEP = 0.74
+      const FLOOD = 0.56
+      const PRESS = 0.2
+      const TAIL = 0.42
+      const ORDER = ['academy', 'hyper8', 'pilates', 'clinic']
+      // the site's flood curve (styles/base.css)
+      const FLOOD_EASE = 'cubic-bezier(0.3, 0.6, 0.2, 1)'
+
+      const duration = HOLD + STEP * (ORDER.length - 1) + FLOOD + TAIL
+      const ms = (s) => s * 1000
+      let animations = []
+
+      function build() {
+        animations.forEach((a) => a.cancel())
+        animations = []
+        ORDER.forEach((brand, i) => {
+          const logo = document.querySelector(`.logo[data-brand="${brand}"]`)
+          const layer = document.querySelector(`.flood[data-brand="${brand}"]`)
+          const big = layer.querySelector('.big')
+          const r = logo.getBoundingClientRect()
+          const x = r.left + r.width / 2
+          const y = r.top + r.height / 2
+          const reach = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)))
+          const start = HOLD + STEP * i
+
+          // the big badge starts exactly on top of the small one, at its size
+          const b = big.getBoundingClientRect()
+          const dx = x - (b.left + b.width / 2)
+          const dy = y - (b.top + b.height / 2)
+          const k = r.height / b.height
+          animations.push(
+            big.animate(
+              [{ transform: `translate(${dx}px, ${dy}px) scale(${k})` }, { transform: 'none' }],
+              { duration: ms(FLOOD + 0.08), delay: ms(start), easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)', fill: 'both' },
+            ),
+          )
+
+          // a tap: the badge dips, and the colour leaves from where it was pressed
+          animations.push(
+            logo.animate(
+              [
+                { transform: 'scale(1)' },
+                { transform: 'scale(0.93)', offset: 0.45 },
+                { transform: 'scale(1)' },
+              ],
+              { duration: ms(PRESS * 1.6), delay: ms(start - PRESS), easing: 'ease-out', fill: 'both' },
+            ),
+          )
+          animations.push(
+            layer.animate(
+              [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${reach}px at ${x}px ${y}px)` }],
+              { duration: ms(FLOOD), delay: ms(start), easing: FLOOD_EASE, fill: 'both' },
+            ),
+          )
+        })
+        animations.forEach((a) => a.pause())
+      }
+
+      /** Move every animation to `t` seconds. */
+      function seek(t) {
+        animations.forEach((a) => (a.currentTime = ms(t)))
+      }
+
+      async function ready() {
+        await document.fonts.ready
+        await Promise.all([...document.images].map((img) => img.decode().catch(() => {})))
+        build()
+        seek(0)
+      }
+
+      window.__intro = { duration, ready, seek }
+
+      // Opened by hand (not by the recorder): play it on a loop.
+      if (!navigator.webdriver) {
+        ready().then(() => {
+          const t0 = performance.now()
+          const tick = (now) => {
+            seek((((now - t0) / 1000) % (duration + 1)) - 0)
+            requestAnimationFrame(tick)
+          }
+          requestAnimationFrame(tick)
+        })
+      }
+    </script>
+  </body>
+</html>

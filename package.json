@@ -10,7 +10,8 @@
     "typecheck": "vue-tsc --noEmit",
     "build": "npm run images && vue-tsc --noEmit && vite-ssg build && node scripts/postbuild.mjs",
     "preview": "vite preview",
-    "check:contrast": "node scripts/check-contrast.mjs"
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "demo:record": "cd demo && npm install --no-audit --no-fund && npx playwright install chromium && node record.ts"
   },
   "engines": {
     "node": ">=22.18"

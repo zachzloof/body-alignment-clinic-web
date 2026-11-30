@@ -1,0 +1,17 @@
+{
+  "name": "bac-demo-recorder",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Records the portfolio walkthrough videos of the Body Alignment Clinic site. Self-contained: nothing here is part of the website build.",
+  "scripts": {
+    "record": "node record.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "playwright": "^1.65.1"
+  }
+}

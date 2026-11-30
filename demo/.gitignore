@@ -1,0 +1,5 @@
+node_modules
+# finished videos and review frames
+output
+# raw Playwright recordings, replaced on every run
+.raw
