@@ -63,7 +63,8 @@ if (props.image) {
   <header class="hero on-brand" :class="image ? { 'has-photo': true, wide } : { plain: true }">
     <div class="wrap">
       <div class="txt">
-        <p class="eyebrow">{{ eyebrow }}</p>
+        <!-- eyebrow hidden while trying the hero without it; restore this line to bring it back -->
+        <!-- <p class="eyebrow">{{ eyebrow }}</p> -->
         <h1>{{ title }}</h1>
         <p v-if="lead" class="lead">{{ lead }}</p>
         <div v-if="$slots.default" class="ctas"><slot /></div>
@@ -103,6 +104,10 @@ h1 {
      shows the buttons */
   font-size: clamp(2.6rem, min(5.6vw, 8.2svh), 4.4rem);
   margin-top: 1rem;
+}
+/* no eyebrow above the headline: drop the gap it used to leave */
+.txt > h1:first-child {
+  margin-top: 0;
 }
 .lead {
   font-size: clamp(1.05rem, 0.9rem + 0.3vw, 1.25rem);
